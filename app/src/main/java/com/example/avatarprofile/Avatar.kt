@@ -1,6 +1,6 @@
 package com.example.avatarprofile
 
-// Avatar.kt
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,22 +15,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 
 
-/**
- * Data class untuk merepresentasikan komponen wajah dan status visibilitasnya.
- */
 data class FaceComponent(
     val name: String,
     val resourceId: Int,
     val isVisible: MutableState<Boolean> = mutableStateOf(true)
 )
 
-/**
- * Composable utama untuk layar Avatar.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AvatarScreen() {
-    // Definisikan komponen-komponen wajah yang dapat di-toggle
     val faceComponents = remember {
         listOf(
             FaceComponent("Brow", R.drawable.face_0001), // Alis
@@ -40,53 +33,51 @@ fun AvatarScreen() {
         )
     }
 
-    // Gunakan Scaffold untuk struktur dasar UI (AppBar dan Konten)
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("AvatarApp") },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFFE91E63), // Warna pink TopBar
+                    containerColor = Color(0xFFE91E63),
                     titleContentColor = Color.White
                 )
             )
         },
-        containerColor = Color(0xFFFFEBEE) // Background warna pink muda
+        containerColor = Color(0xFFFFEBEE)
     ) { paddingValues ->
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues) // Penting agar konten tidak tertutup TopBar
+                .padding(paddingValues)
                 .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // Area Avatar (Box untuk menumpuk semua komponen)
+
             Box(
                 modifier = Modifier
-                    .weight(1f) // Mengambil sisa ruang vertikal
+                    .weight(1f)
                     .fillMaxWidth()
                     .padding(vertical = 16.dp),
                 contentAlignment = Alignment.Center
             ) {
-                // Base face/head (Komponen dasar yang selalu terlihat)
+
                 Image(
                     painter = painterResource(id = R.drawable.face_0004),
                     contentDescription = "Base Face",
                     modifier = Modifier.fillMaxWidth().align(Alignment.Center)
                 )
 
-                // Komponen wajah yang dapat di-toggle (layer di atas base face)
                 faceComponents.forEach { component ->
                     if (component.isVisible.value) {
 
-                        // Tentukan offset spesifik untuk setiap komponen
+
                         val offsetModifier = when (component.name) {
-                            "Brow" -> Modifier.offset(y = (-50).dp) // Alis perlu digeser paling tinggi
-                            "Eye" -> Modifier.offset(y = (-10).dp)  // Mata digeser lebih ke atas
-                            "Nose" -> Modifier.offset(y = 35.dp)    // Hidung digeser sedikit ke bawah
-                            "Mouth" -> Modifier.offset(y = 85.dp)   // Mulut digeser paling bawah
+                            "Brow" -> Modifier.offset(y = (-50).dp)
+                            "Eye" -> Modifier.offset(y = (-10).dp)
+                            "Nose" -> Modifier.offset(y = 35.dp)
+                            "Mouth" -> Modifier.offset(y = 85.dp)
                             else -> Modifier
                         }
 
@@ -96,15 +87,12 @@ fun AvatarScreen() {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .align(Alignment.Center)
-                                .then(offsetModifier) // Terapkan offset di sini
+                                .then(offsetModifier)
                         )
                     }
                 }
             }
 
-
-            // 4. Checkbox Widget Bar (Row)
-            // Diposisikan di bagian bawah
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -122,15 +110,11 @@ fun AvatarScreen() {
     }
 }
 
-/**
- * Composable untuk Checkbox tunggal (termasuk label).
- */
 @Composable
 fun AvatarCheckbox(component: FaceComponent) {
     val isChecked by component.isVisible
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        // Checkbox hanya berfungsi sebagai toggle, gaya disederhanakan
         Checkbox(
             checked = isChecked,
             onCheckedChange = { isCheckedNew ->
@@ -141,12 +125,9 @@ fun AvatarCheckbox(component: FaceComponent) {
     }
 }
 
-// Tambahkan Preview
 @Preview(showBackground = true)
 @Composable
 fun PreviewAvatarScreen() {
-    // Sesuaikan dengan nama tema aplikasi Anda
-    // Misalnya: AvatarProfileTheme
     MaterialTheme {
         AvatarScreen()
     }
